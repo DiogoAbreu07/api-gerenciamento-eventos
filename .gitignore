@@ -1,0 +1,41 @@
+# Arquivos de Log
+*.log
+logs/
+
+# Arquivos de Build
+target/
+build/
+*.jar
+*.war
+*.ear
+
+# Dependências do Maven
+.m2/
+
+# Arquivos de IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.class
+
+# Arquivos do VS Code
+.vscode/
+
+# Arquivos do Eclipse
+.metadata/
+bin/
+
+# Arquivos do NetBeans
+nbproject/
+build/
+nbbuild/
+dist/
+nbdist/
+
+# Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
