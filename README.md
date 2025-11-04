@@ -1,6 +1,6 @@
 # API de Gerenciamento de Eventos 🚀
 
-Este projeto é uma API RESTful completa para gerenciamento de eventos, desenvolvida em Java com Spring Boot. [cite_start]A aplicação permite o cadastro e gerenciamento de eventos, locais e participantes[cite: 2, 3], seguindo as melhores práticas de arquitetura em camadas.
+Este projeto é uma API RESTful completa para gerenciamento de eventos, desenvolvida em Java com Spring Boot. A aplicação permite o cadastro e gerenciamento de eventos, locais e participantes, seguindo as melhores práticas de arquitetura em camadas.
 
 Este é um projeto de portfólio que demonstra habilidades em desenvolvimento backend, design de API REST, persistência de dados com JPA e implementação de regras de negócio.
 
@@ -8,25 +8,25 @@ Este é um projeto de portfólio que demonstra habilidades em desenvolvimento ba
 
 ## ✨ Funcionalidades Principais
 
-* [cite_start]**Gerenciamento de Eventos (CRUD):** Criar, listar, buscar por ID, atualizar e excluir eventos [cite: 41-45].
-* [cite_start]**Gerenciamento de Locais (CRUD):** Criar e listar locais[cite: 47, 48].
-* [cite_start]**Gerenciamento de Participantes (CRUD):** Criar e listar participantes[cite: 50, 51].
-* [cite_start]**Inscrição em Eventos:** Endpoint para associar participantes a eventos (relação `ManyToMany` [cite: 38]).
-* [cite_start]**Regra de Negócio (Capacidade):** A API impede que um participante se inscreva em um evento que já atingiu a capacidade máxima do seu local.
+* **Gerenciamento de Eventos (CRUD):** Criar, listar, buscar por ID, atualizar e excluir eventos.
+* **Gerenciamento de Locais (CRUD):** Criar e listar locais.
+* **Gerenciamento de Participantes (CRUD):** Criar e listar participantes.
+* **Inscrição em Eventos:** Endpoint para associar participantes a eventos (relação `ManyToMany`).
+* **Regra de Negócio (Capacidade):** A API impede que um participante se inscreva em um evento que já atingiu a capacidade máxima do seu local.
 * **Tratamento de Exceções Profissional:** Uso de `@RestControllerAdvice` para retornar mensagens de erro claras e com os status HTTP corretos (404, 400) em vez de erros 500 genéricos.
 
 ---
 
 ## 🏛️ Arquitetura
 
-[cite_start]O projeto segue uma arquitetura em camadas [cite: 4, 6] para garantir a separação de responsabilidades (Separation of Concerns) e facilitar a manutenção:
+O projeto segue uma arquitetura em camadas para garantir a separação de responsabilidades (Separation of Concerns) e facilitar a manutenção:
 
 * **`Controller`:** Camada de API (endpoints) que recebe requisições HTTP e retorna respostas JSON.
-* [cite_start]**`Service`:** Camada de serviço que contém toda a lógica de negócio [cite: 58] [cite_start](ex: validação de capacidade ).
-* [cite_start]**`Repository`:** Camada de acesso a dados, usando interfaces Spring Data JPA [cite: 3, 56] para interagir com o banco.
-* [cite_start]**`Model`:** Entidades JPA que representam as tabelas do banco de dados[cite: 54].
-* [cite_start]**`DTO` (Data Transfer Object):** Objetos usados para transferir dados entre o cliente e a API, evitando a exposição de entidades.
-* [cite_start]**`Mapper`:** Classes utilitárias para converter Entidades em DTOs e vice-versa[cite: 63].
+* **`Service`:** Camada de serviço que contém toda a lógica de negócio (ex: validação de capacidade).
+* **`Repository`:** Camada de acesso a dados, usando interfaces Spring Data JPA para interagir com o banco.
+* **`Model`:** Entidades JPA que representam as tabelas do banco de dados.
+* **`DTO` (Data Transfer Object):** Objetos usados para transferir dados entre o cliente e a API, evitando a exposição de entidades.
+* **`Mapper`:** Classes utilitárias para converter Entidades em DTOs e vice-versa.
 * **`Exception`:** Classes customizadas de exceção e um handler global (`@ControllerAdvice`) para erros.
 
 ---
@@ -37,7 +37,7 @@ Este é um projeto de portfólio que demonstra habilidades em desenvolvimento ba
 * **Spring Boot**
 * **Spring Web** (API REST)
 * **Spring Data JPA** (Persistência de dados)
-* [cite_start]**Bean Validation** (Validação de DTOs )
+* **Bean Validation** (Validação de DTOs)
 * **H2 Database** (Banco de dados em memória para desenvolvimento)
 * **Maven** (Gerenciador de dependências)
 
@@ -77,20 +77,20 @@ Este é um projeto de portfólio que demonstra habilidades em desenvolvimento ba
 
 Aqui estão os principais endpoints disponíveis:
 
-### [cite_start]Locais [cite: 46]
-* [cite_start]`POST /locais`: Cadastra um novo local[cite: 47].
-* [cite_start]`GET /locais`: Lista todos os locais[cite: 48].
+### Locais
+* `POST /locais`: Cadastra um novo local.
+* `GET /locais`: Lista todos os locais.
 
-### [cite_start]Participantes [cite: 49]
-* [cite_start]`POST /participantes`: Cadastra um novo participante[cite: 50].
-* [cite_start]`GET /participantes`: Lista todos os participantes[cite: 51].
+### Participantes
+* `POST /participantes`: Cadastra um novo participante.
+* `GET /participantes`: Lista todos os participantes.
 
-### [cite_start]Eventos [cite: 40]
-* [cite_start]`POST /eventos`: Cadastra um novo evento[cite: 41].
-* [cite_start]`GET /eventos`: Lista todos os eventos[cite: 42].
-* [cite_start]`GET /eventos/{id}`: Busca um evento por ID[cite: 43].
-* [cite_start]`PUT /eventos/{id}`: Atualiza um evento[cite: 44].
-* [cite_start]`DELETE /eventos/{id}`: Exclui um evento[cite: 45].
+### Eventos
+* `POST /eventos`: Cadastra um novo evento.
+* `GET /eventos`: Lista todos os eventos.
+* `GET /eventos/{id}`: Busca um evento por ID.
+* `PUT /eventos/{id}`: Atualiza um evento.
+* `DELETE /eventos/{id}`: Exclui um evento.
 
 ### Inscrições (Lógica ManyToMany)
 * `POST /eventos/{eventoId}/participantes/{participanteId}`: Inscreve um participante em um evento (sujeito à regra de capacidade).
